@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Journey</title>
+    <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+</head>
+
+<body>
+
+    <div class="floating-shape shape1"></div>
+    <div class="floating-shape shape2"></div>
+    <div class="floating-shape shape3"></div>
+
+    <header class="scrapbook-header">
+        <h1>📔 My Learning Journey</h1>
+        <p class="tagline">where coding meets creativity ✨</p>
+        <p>Click <a href="{% url 'aboutMe' %}" class="center-here">HERE 💌</a> Click here to know a little more about me
+            ✨🌸.</p>
+    </header>
+
+    <main class="scrapbook-container">
+        <section class="intro-note">
+            <div class="taped-photo">
+            <div class="note-paper">
+                <h2>About My Learning Journey 💻</h2>
+                <p>
+                    Hello! 👋 I’m on an IT adventure filled with learning, creating, and exploring 🌱💡.
+                    From Python 🐍 to web development 🌐 and cybersecurity 🔒 each project has been a
+                    page in my tech diary 💖. Here’s where I share my progress, projects, and little wins 🎉.
+                </p>
+            </div>
+        </section>
+
+        <!-- ✨ My Learning Journey Table Section -->
+        <section class="journey-table-section">
+            <h2>📅 My Learning Progress Table</h2>
+
+            <table class="journey-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Description</th>
+                        <th>Date Learned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for journey in journeys %}
+                    <tr>
+                        <td>{{ journey.title }}</td>
+                        <td>{{ journey.description }}</td>
+                        <td>{{ journey.date }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">No learning journeys added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <caption style="caption-side: bottom; text-align: center; font-style: italic; margin-top: 8px;">
+                    *Projects developed as part of my continuous learning experience 🧠💡📔*
+                </caption>
+            </table>
+        </section>
+
+
+        </div>
+        </div>
+
+
+
+        </div>
+        </section>
+    </main>
+
+    <div class="admin-proof-section">
+        <h3>Admin Proof📝</h3>
+
+        <div class="image-container">
+            <div class="image-item">
+                <p>About Me</p>
+                <img src="{% static 'images/aboutme.png' %}" alt="About Me">
+            </div>
+
+            <div class="image-item">
+                <p>Learning Journey</p>
+                <img src="{% static 'images/learningjourney.png' %}" alt="Learning Journey">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 tshering💜
+    </footer>
+</body>
+
+</html>

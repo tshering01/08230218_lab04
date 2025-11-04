@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+</head>
+
+<body>
+    <header class="hero-section">
+        <h1>About Me</h1>
+        <p class="back-link">← <a href="{% url 'index' %}">BACK TO HOME</a></p>
+    </header>
+
+    <!-- Display admin entries dynamically -->
+    <main class="container">
+        <section class="profile-card">
+            <img src="{% static 'images/profile pic.jpg' %}" alt="Profile Image" class="profile-img">
+            <div class="intro">
+            </div>
+        </section>
+
+        <section class="profile-info">
+            {% for about in abouts %}
+            <h2>{{ about.name }}</h2>
+            <p><strong>Bio:</strong> {{ about.bio }}</p>
+            <p><strong>Hobbies:</strong> {{ about.hobbies }}</p>
+            <p><strong>Email:</strong> {{ about.email }}</p>
+            {% empty %}
+            <p>No about me data added yet.</p>
+            {% endfor %}
+        </section>
+
+
+        <footer>
+            &copy; 2025 tshering💜
+        </footer>
+</body>
+
+</html>
